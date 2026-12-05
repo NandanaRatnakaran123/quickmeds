@@ -1,0 +1,11 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env*.local
+# Prescription files are private patient data. Never commit them.
+uploads/*
+!uploads/.gitkeep
+# Local development database
+.localdb/

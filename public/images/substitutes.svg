@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">
+  <defs>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14b8a6"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="indigo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#4f46e5"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="240" cy="160" r="148" fill="#ffedd5"/>
+  <ellipse cx="240" cy="284" rx="205" ry="13" fill="#fed7aa"/>
+
+  <!-- Pack A: higher price -->
+  <g transform="rotate(-4 119 170)">
+    <path d="M182 72l20 14v176l-20 14z" fill="#3730a3"/>
+    <rect x="52" y="72" width="130" height="204" rx="10" fill="#fff"/>
+    <path d="M52 82a10 10 0 0 1 10-10h110a10 10 0 0 1 10 10v52H52z" fill="url(#indigo)"/>
+    <text x="117" y="110" font-size="22" font-weight="700" fill="#fff">Brand A</text>
+    <text x="117" y="164" font-size="14" font-weight="700" fill="#334155">Same salt</text>
+    <text x="117" y="183" font-size="13" fill="#64748b">500 mg tablets</text>
+    <g fill="#c7d2fe">
+      <circle cx="87" cy="215" r="11"/><circle cx="117" cy="215" r="11"/><circle cx="147" cy="215" r="11"/>
+    </g>
+    <rect x="75" y="242" width="84" height="22" rx="11" fill="#e2e8f0"/>
+    <text x="117" y="258" font-size="14" font-weight="700" fill="#475569">₹₹₹</text>
+  </g>
+
+  <!-- Pack B: lower price -->
+  <g transform="rotate(4 361 170)">
+    <path d="M426 72l20 14v176l-20 14z" fill="#115e59"/>
+    <rect x="296" y="72" width="130" height="204" rx="10" fill="#fff"/>
+    <path d="M296 82a10 10 0 0 1 10-10h110a10 10 0 0 1 10 10v52H296z" fill="url(#teal)"/>
+    <text x="361" y="110" font-size="22" font-weight="700" fill="#fff">Brand B</text>
+    <text x="361" y="164" font-size="14" font-weight="700" fill="#334155">Same salt</text>
+    <text x="361" y="183" font-size="13" fill="#64748b">500 mg tablets</text>
+    <g fill="#99f6e4">
+      <circle cx="331" cy="215" r="11"/><circle cx="361" cy="215" r="11"/><circle cx="391" cy="215" r="11"/>
+    </g>
+    <rect x="319" y="242" width="84" height="22" rx="11" fill="#ccfbf1"/>
+    <text x="361" y="258" font-size="14" font-weight="700" fill="#0f766e">₹₹</text>
+  </g>
+
+  <!-- Compare arrows -->
+  <circle cx="240" cy="165" r="38" fill="#f97316" stroke="#fff" stroke-width="6"/>
+  <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M222 155h34l-9-9m9 9l-9 9"/>
+    <path d="M258 177h-34l9-9m-9 9l9 9"/>
+  </g>
+
+  <!-- Savings tag -->
+  <g transform="rotate(12 405 55)">
+    <path d="M358 38h66a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8h-66l-18-20z" fill="#ea580c"/>
+    <circle cx="357" cy="58" r="4" fill="#fff"/>
+    <text x="398" y="64" font-size="17" font-weight="700" fill="#fff">SAVE</text>
+  </g>
+
+  <!-- Loose capsules -->
+  <g transform="translate(78 42) rotate(-28)">
+    <rect x="-27" y="-11" width="54" height="22" rx="11" fill="#fde68a"/>
+    <path d="M0-11h-16a11 11 0 0 0 0 22H0z" fill="#f97316"/>
+  </g>
+  <g transform="translate(238 72) rotate(35)">
+    <rect x="-23" y="-10" width="46" height="20" rx="10" fill="#99f6e4"/>
+    <path d="M0-10h-13a10 10 0 0 0 0 20H0z" fill="#0d9488"/>
+  </g>
+</svg>

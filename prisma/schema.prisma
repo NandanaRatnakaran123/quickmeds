@@ -1,0 +1,140 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum PrescriptionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum DosageForm {
+  TABLET
+  CAPSULE
+  LIQUID
+  DEVICE
+  FIRST_AID
+  OTHER
+}
+
+enum FulfilmentMethod {
+  HOME_DELIVERY
+  STORE_PICKUP
+}
+
+model User {
+  id            String         @id @default(cuid())
+  name          String
+  email         String         @unique
+  passwordHash  String
+  role          Role           @default(CUSTOMER)
+  createdAt     DateTime       @default(now())
+  orders        Order[]
+  prescriptions Prescription[]
+}
+
+model Category {
+  id       String    @id @default(cuid())
+  name     String    @unique
+  slug     String    @unique
+  products Product[]
+}
+
+model Product {
+  id                   String      @id @default(cuid())
+  name                 String
+  slug                 String      @unique
+  genericName          String?
+  manufacturer         String
+  description          String
+  /// Integer minor units (paise). Never store money as a float.
+  pricePaise           Int
+  /// Printed maximum retail price. Never below pricePaise.
+  mrpPaise             Int?
+  /// Salts with strengths, e.g. "Paracetamol 500mg". Substitutes need an exact match.
+  saltComposition      String?
+  dosageForm           DosageForm  @default(OTHER)
+  /// Tablets, capsules or items in a pack; used to compare price per unit.
+  packUnits            Int         @default(1)
+  /// Photo in uploads/products/. An illustration is shown when empty.
+  imageFile            String?
+  stock                Int         @default(0)
+  batchNumber          String
+  expiryDate           DateTime
+  requiresPrescription Boolean     @default(false)
+  isActive             Boolean     @default(true)
+  categoryId           String
+  category             Category    @relation(fields: [categoryId], references: [id])
+  orderItems           OrderItem[]
+  createdAt            DateTime    @default(now())
+  updatedAt            DateTime    @updatedAt
+
+  @@index([categoryId])
+}
+
+model Prescription {
+  id           String             @id @default(cuid())
+  userId       String
+  user         User               @relation(fields: [userId], references: [id])
+  /// File name inside the private uploads/ directory.
+  fileName     String
+  mimeType     String
+  status       PrescriptionStatus @default(PENDING)
+  reviewerNote String?
+  /// Set when attached to an order; a prescription covers one active order.
+  usedAt       DateTime?
+  createdAt    DateTime           @default(now())
+  orders       Order[]
+
+  @@index([userId])
+}
+
+model Order {
+  id             String        @id @default(cuid())
+  userId         String
+  user           User          @relation(fields: [userId], references: [id])
+  status         OrderStatus   @default(PENDING)
+  totalPaise     Int
+  phone          String
+  fulfilment     FulfilmentMethod @default(HOME_DELIVERY)
+  /// Address and PIN code are empty for store pickup.
+  address        String?
+  pincode        String?
+  prescriptionId String?
+  prescription   Prescription? @relation(fields: [prescriptionId], references: [id])
+  items          OrderItem[]
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([userId])
+}
+
+model OrderItem {
+  id             String  @id @default(cuid())
+  orderId        String
+  order          Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId      String
+  product        Product @relation(fields: [productId], references: [id])
+  /// Name and price are copied so past orders do not change with the catalog.
+  productName    String
+  unitPricePaise Int
+  quantity       Int
+}
