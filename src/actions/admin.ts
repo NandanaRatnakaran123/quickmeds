@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/lib/db";
+import { DEMO_MESSAGE, isDemo } from "@/lib/demo/mode";
 import { rupeesToPaise } from "@/lib/money";
 import { changeOrderStatus, OrderError } from "@/lib/orders";
 import { requireAdmin } from "@/lib/session";
@@ -18,6 +19,7 @@ const slugify = (value: string) =>
 
 export async function saveProduct(productId: string | null, _: FormState, formData: FormData): Promise<FormState> {
   await requireAdmin();
+  if (isDemo) return { error: DEMO_MESSAGE };
   const parsed = productSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   const { price, mrp, genericName, saltComposition, ...rest } = parsed.data;
@@ -54,6 +56,7 @@ export async function saveProduct(productId: string | null, _: FormState, formDa
 
 export async function updateOrderStatus(orderId: string, status: OrderStatus): Promise<FormState> {
   await requireAdmin();
+  if (isDemo) return { error: DEMO_MESSAGE };
   const parsed = z.enum(["CONFIRMED", "SHIPPED", "DELIVERED", "CANCELLED"]).safeParse(status);
   if (!parsed.success) return { error: "Unknown status." };
   try {
@@ -68,6 +71,7 @@ export async function updateOrderStatus(orderId: string, status: OrderStatus): P
 
 export async function reviewPrescription(id: string, _: FormState, formData: FormData): Promise<FormState> {
   await requireAdmin();
+  if (isDemo) return { error: DEMO_MESSAGE };
   const parsed = z
     .object({ decision: z.enum(["APPROVED", "REJECTED"]), note: z.string().trim().max(500) })
     .safeParse(Object.fromEntries(formData));

@@ -5,6 +5,8 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { db } from "./db";
+import { demoUser } from "./demo/data";
+import { DEMO_SIGNED_OUT_COOKIE, isDemo } from "./demo/mode";
 
 const COOKIE = "qm_session";
 const MAX_AGE_SECONDS = 7 * 24 * 60 * 60;
@@ -41,7 +43,10 @@ export async function destroySession() {
 
 /** The role is read from the database on every request, never trusted from the cookie. */
 export const getCurrentUser = cache(async () => {
-  const token = (await cookies()).get(COOKIE)?.value;
+  const jar = await cookies();
+  // The preview has no accounts: visitors browse as a sample user so every screen can be seen.
+  if (isDemo) return jar.has(DEMO_SIGNED_OUT_COOKIE) ? null : demoUser;
+  const token = jar.get(COOKIE)?.value;
   if (!token) return null;
   const key = secret();
   let claims;

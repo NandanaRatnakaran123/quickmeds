@@ -45,7 +45,7 @@ export function ProfileMenu({ name, email, isAdmin }: Props) {
         aria-expanded={open}
         aria-label={`Profile menu for ${name}`}
         onClick={() => setOpen(!open)}
-        className="flex cursor-pointer items-center gap-2 rounded-full border border-slate-300 py-1 pl-1 pr-3 hover:bg-slate-100"
+        className="flex cursor-pointer items-center gap-2 rounded-full border border-white/60 bg-white py-1 pl-1 pr-3 hover:bg-teal-50"
       >
         <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-full bg-teal-700 font-bold uppercase text-white">
           {name.charAt(0)}

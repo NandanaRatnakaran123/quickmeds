@@ -2,10 +2,10 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="mt-12 bg-slate-900 text-slate-300">
+    <footer className="mt-12 bg-teal-800 text-teal-100">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm sm:grid-cols-3">
         <div>
-          <p className="mb-2 text-lg font-bold text-white">QuickMeds</p>
+          <p className="mb-2 text-lg font-bold text-white">Quick<span className="text-teal-200">Meds</span></p>
           <p>Your neighbourhood medical store, online.</p>
         </div>
         <div className="flex flex-col gap-1">

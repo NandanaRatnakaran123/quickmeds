@@ -47,6 +47,12 @@ Demo accounts (development only; the seed refuses to run with `NODE_ENV=producti
 - Admin: `admin@quickmeds.local` / `Admin@12345`
 - Customer: `customer@quickmeds.local` / `Customer@12345`
 
+## Preview mode (no database)
+
+With `DATABASE_URL` unset, or `DEMO_MODE="true"`, the app serves sample data from `lib/demo/` for UI-only
+deployments. Visitors browse as a sample admin user. `lib/demo/db.ts` only reads; every server action that
+writes must return `DEMO_MESSAGE` when `isDemo`. A page that uses a new query shape must work in this mode too.
+
 ## Layout
 
 ```
@@ -70,6 +76,8 @@ src/
     file-type.ts    Upload type detection and size limit
     catalog.ts      "Sellable product" filter
     cart-store.ts   Client cart in localStorage
+    demo/           Preview mode: switch, sample records, read-only database stand-in
+    sample-catalog.ts Sample products shared by the seed and preview mode
     pricing.ts      Discount and substitute savings
     money.ts db.ts
 public/images/      Original SVG artwork

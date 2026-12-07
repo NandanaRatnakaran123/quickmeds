@@ -2,12 +2,15 @@
 
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
+import { DEMO_MESSAGE, isDemo } from "@/lib/demo/mode";
 import { requireUser } from "@/lib/session";
 import { savePrescriptionFile } from "@/lib/uploads";
 import type { FormState } from "./types";
 
 export async function uploadPrescription(_: FormState, formData: FormData): Promise<FormState> {
   const user = await requireUser();
+  // Returns before the file is read, so nothing uploaded to the preview is kept.
+  if (isDemo) return { error: DEMO_MESSAGE };
   const file = formData.get("file");
   if (!(file instanceof File)) return { error: "Choose a file to upload." };
   try {
