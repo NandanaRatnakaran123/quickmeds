@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { cache } from "react";
 import { db } from "./db";
 import { demoUser } from "./demo/data";
-import { DEMO_SIGNED_OUT_COOKIE, isDemo } from "./demo/mode";
+import { DEMO_PROFILE_COOKIE, DEMO_SIGNED_OUT_COOKIE, isDemo, parseDemoProfile } from "./demo/mode";
 
 const COOKIE = "qm_session";
 const MAX_AGE_SECONDS = 7 * 24 * 60 * 60;
@@ -45,7 +45,10 @@ export async function destroySession() {
 export const getCurrentUser = cache(async () => {
   const jar = await cookies();
   // The preview has no accounts: visitors browse as a sample user so every screen can be seen.
-  if (isDemo) return jar.has(DEMO_SIGNED_OUT_COOKIE) ? null : demoUser;
+  if (isDemo) {
+    if (jar.has(DEMO_SIGNED_OUT_COOKIE)) return null;
+    return { ...demoUser, ...parseDemoProfile(jar.get(DEMO_PROFILE_COOKIE)?.value) };
+  }
   const token = jar.get(COOKIE)?.value;
   if (!token) return null;
   const key = secret();
